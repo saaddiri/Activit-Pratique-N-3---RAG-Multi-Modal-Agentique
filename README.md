@@ -1,6 +1,6 @@
 # RAG Multi Modal Agentique
 
-Activité Pratique N°3 — Pr. Mohamed YOUSSFI
+Activité Pratique N°3
 
 Application RAG (*Retrieval-Augmented Generation*) **multimodale** et **agentique** qui extrait, indexe et interroge le **texte** et les **images** de l'article *Attention Is All You Need* (Vaswani et al., 2017).
 
