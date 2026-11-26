@@ -4,7 +4,7 @@ Activité Pratique N°3
 
 Application RAG (*Retrieval-Augmented Generation*) **multimodale** et **agentique** qui extrait, indexe et interroge le **texte** et les **images** de l'article *Attention Is All You Need* (Vaswani et al., 2017).
 
-Le notebook `rag_multimodal_agentique.ipynb` reprend le code et les explications du professeur sans les modifier. La seule différence concerne les appels au LLM : ils passent par **Ollama en local** au lieu de l'API OpenAI, donc sans clé API payante.
+Le notebook `rag_multimodal_agentique.ipynb` reprend le code et les explications du cours sans les modifier. La seule différence concerne les appels au LLM : ils passent par **Ollama en local** au lieu de l'API OpenAI, donc sans clé API payante.
 
 ## Technologies
 
@@ -48,13 +48,13 @@ Ollama doit être lancé (application ou `ollama serve`) avant d'exécuter la pa
 
 ## Pourquoi Ollama et ce Modelfile ?
 
-- Ollama expose une **API compatible OpenAI** sur `http://localhost:11434/v1`, y compris l'**API Responses** avec images en data URL. Nous l'avons vérifié avant de modifier le code. Le code de génération du professeur (`generer_reponse`) reste donc identique : seuls le client (`base_url`) et le nom du modèle changent, dans la cellule d'initialisation.
+- Ollama expose une **API compatible OpenAI** sur `http://localhost:11434/v1`, y compris l'**API Responses** avec images en data URL. Nous l'avons vérifié avant de modifier le code. Le code de génération du cours (`generer_reponse`) reste donc identique : seuls le client (`base_url`) et le nom du modèle changent, dans la cellule d'initialisation.
 - `qwen3-vl:4b-instruct` lit les images (figures de l'article) **et** sait appeler des outils, ce dont l'agent a besoin. La variante *instruct* n'a pas de mode « thinking », un mode trop lent sur CPU.
 - Ollama charge les modèles avec un contexte de 4 096 tokens par défaut. Avec jusqu'à 3 figures et une dizaine d'extraits, la requête dépasse cette taille et serait **tronquée silencieusement**. Le `Modelfile` porte le contexte à 16 384 tokens.
 
 Ouvrez ensuite `rag_multimodal_agentique.ipynb` dans VS Code, sélectionnez le noyau `.venv` et exécutez les cellules dans l'ordre. Au premier lancement, les poids CLIP (~600 Mo) sont téléchargés automatiquement.
 
-## Adaptations par rapport au notebook du professeur
+## Adaptations par rapport au notebook du cours
 
 Le code et les explications sont identiques au notebook d'origine, à l'exception de **deux cellules de configuration du LLM** :
 
